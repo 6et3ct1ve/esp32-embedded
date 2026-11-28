@@ -12,13 +12,14 @@
 #define FIRST_PRODUCER_PERIOD_MS UINT32_C(100)
 #define SECOND_PRODUCER_PERIOD_MS UINT32_C(200)
 #define PRODUCER_TIMEOUT_MS UINT32_C(50)
+#define CONSUMER_TIMEOUT_MS UINT32_C(250)
+#define SILENCE_PERIODS UINT32_C(3)
 
 #define SECOND_PRODUCER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 2))
 #define FIRST_PRODUCER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 3))
 #define CONSUMER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 4))
 
 static const uint32_t kTaskStackSizeBytes = 3072;
-static const uint32_t kConsumerTimeoutMs = 500;
 
 static const UBaseType_t kQueueLength = 10;
 
@@ -35,6 +36,9 @@ static_assert(CONSUMER_PRIORITY > FIRST_PRODUCER_PRIORITY && CONSUMER_PRIORITY >
 // NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
 static_assert(FIRST_PRODUCER_PRIORITY > SECOND_PRODUCER_PRIORITY,
               "shorter period must have higher priority (rate monotonic)");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(CONSUMER_TIMEOUT_MS < SILENCE_PERIODS * FIRST_PRODUCER_PERIOD_MS,
+              "consumer must check silence more often than the shortest silence window");
 
 typedef enum {
     kSensorFirst,
