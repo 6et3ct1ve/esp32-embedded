@@ -20,6 +20,7 @@
 #define CONSUMER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 4))
 
 static const uint32_t kTaskStackSizeBytes = 3072;
+static const uint32_t kStatsPeriodMs = 10000;
 
 static const UBaseType_t kQueueLength = 10;
 
@@ -62,6 +63,8 @@ typedef struct {
 
 typedef struct {
     uint32_t nextSeq;
+    uint32_t received;
+    uint32_t lost;
     TickType_t lastRxTicks;
     bool silent;
 } SensorState;
@@ -119,12 +122,13 @@ static const char* sensorName(SensorId sensorId) {
 // cppcheck assumes uint32_t is unsigned int; on Xtensa it is unsigned long, so PRIu32 ("lu") is correct.
 static void handleReading(SensorState* state, const SensorReading* reading) {
     if (reading->seq > state->nextSeq) {
+        const uint32_t gap = reading->seq - state->nextSeq;
+        state->lost += gap;
         // cppcheck-suppress invalidPrintfArgType_uint
-        printf("[Consumer] Sensor %s: %" PRIu32 " readings lost...\n", sensorName(reading->sensor),
-               reading->seq - state->nextSeq);
+        printf("[Consumer] Sensor %s: %" PRIu32 " readings lost...\n", sensorName(reading->sensor), gap);
     }
     state->nextSeq = reading->seq + 1;
-    state->lastRxTicks = xTaskGetTickCount();
+    ++state->received;
     if (state->silent) {
         state->silent = false;
         printf("[Consumer] Sensor %s: back online...\n", sensorName(reading->sensor));
@@ -146,6 +150,15 @@ static void checkSilence(SensorState states[]) {
     }
 }
 
+static void printStats(const SensorState states[], UBaseType_t peakDepth) {
+    for (size_t i = 0; i < kSensorCount; ++i) {
+        // cppcheck-suppress invalidPrintfArgType_uint
+        printf("[Stats] Sensor %s: received %" PRIu32 ", lost %" PRIu32 "...\n", sensorName((SensorId)i),
+               states[i].received, states[i].lost);
+    }
+    printf("[Stats] Queue peak %u of %u...\n", (unsigned)peakDepth, (unsigned)kQueueLength);
+}
+
 static void consumerTask(void* params) {
     (void)params;
     SensorState states[kSensorCount] = {0};
@@ -153,10 +166,17 @@ static void consumerTask(void* params) {
     for (size_t i = 0; i < kSensorCount; ++i) {
         states[i].lastRxTicks = start;
     }
+    const TickType_t statsPeriod = pdMS_TO_TICKS(kStatsPeriodMs);
+    TickType_t lastStatsTicks = start;
+    UBaseType_t peakDepth = 0;
     while (true) {
         SensorReading reading = {0};
         const BaseType_t result = xQueueReceive(sensorQueueHandle, &reading, pdMS_TO_TICKS(CONSUMER_TIMEOUT_MS));
         if (result == pdPASS) {
+            const UBaseType_t depth = uxQueueMessagesWaiting(sensorQueueHandle) + 1;
+            if (depth > peakDepth) {
+                peakDepth = depth;
+            }
             if (reading.sensor < kSensorCount) {
                 handleReading(&states[reading.sensor], &reading);
             } else {
@@ -164,6 +184,10 @@ static void consumerTask(void* params) {
             }
         }
         checkSilence(states);
+        if ((TickType_t)(xTaskGetTickCount() - lastStatsTicks) >= statsPeriod) {
+            lastStatsTicks += statsPeriod;
+            printStats(states, peakDepth);
+        }
     }
 }
 
