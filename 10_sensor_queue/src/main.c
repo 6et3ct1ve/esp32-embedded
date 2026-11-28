@@ -142,7 +142,7 @@ static void checkSilence(SensorState states[]) {
     const TickType_t now = xTaskGetTickCount();
     for (size_t i = 0; i < kSensorCount; ++i) {
         const uint32_t windowMs = SILENCE_PERIODS * kProducerConfigs[i].periodMs;
-        if (!states[i].silent && (TickType_t)(now - states[i].lastRxTicks) >= pdMS_TO_TICKS(windowMs)) {
+        if (!states[i].silent && now - states[i].lastRxTicks >= pdMS_TO_TICKS(windowMs)) {
             states[i].silent = true;
             // cppcheck-suppress invalidPrintfArgType_uint
             printf("[Consumer] Sensor %s: no data for %" PRIu32 " ms...\n", sensorName((SensorId)i), windowMs);
@@ -184,7 +184,7 @@ static void consumerTask(void* params) {
             }
         }
         checkSilence(states);
-        if ((TickType_t)(xTaskGetTickCount() - lastStatsTicks) >= statsPeriod) {
+        if (xTaskGetTickCount() - lastStatsTicks >= statsPeriod) {
             lastStatsTicks += statsPeriod;
             printStats(states, peakDepth);
         }
