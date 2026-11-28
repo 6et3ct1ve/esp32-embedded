@@ -129,6 +129,7 @@ static void handleReading(SensorState* state, const SensorReading* reading) {
     }
     state->nextSeq = reading->seq + 1;
     ++state->received;
+    state->lastRxTicks = xTaskGetTickCount();
     if (state->silent) {
         state->silent = false;
         printf("[Consumer] Sensor %s: back online...\n", sensorName(reading->sensor));
