@@ -9,19 +9,32 @@
 #include "freertos/queue.h"
 #include "freertos/task.h"
 
-static const uint32_t kTaskStackSizeBytes = 3072;
-static const uint32_t kFirstProducerPeriodMs = 100;
-static const uint32_t kSecondProducerPeriodMs = 200;
-static const uint32_t kConsumerTimeoutMs = 500;
-static const uint32_t kProducerTimeoutMs = 50;
+#define FIRST_PRODUCER_PERIOD_MS UINT32_C(100)
+#define SECOND_PRODUCER_PERIOD_MS UINT32_C(200)
+#define PRODUCER_TIMEOUT_MS UINT32_C(50)
 
-static const UBaseType_t kSecondProducerPriority = tskIDLE_PRIORITY + 2;
-static const UBaseType_t kFirstProducerPriority = tskIDLE_PRIORITY + 3;
-static const UBaseType_t kConsumerPriority = tskIDLE_PRIORITY + 4;
+#define SECOND_PRODUCER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 2))
+#define FIRST_PRODUCER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 3))
+#define CONSUMER_PRIORITY ((UBaseType_t)(tskIDLE_PRIORITY + 4))
+
+static const uint32_t kTaskStackSizeBytes = 3072;
+static const uint32_t kConsumerTimeoutMs = 500;
 
 static const UBaseType_t kQueueLength = 10;
 
 static const BaseType_t kAppCore = 1;
+
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(PRODUCER_TIMEOUT_MS < FIRST_PRODUCER_PERIOD_MS,
+              "producer timeout must be shorter than the shortest period");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(pdMS_TO_TICKS(PRODUCER_TIMEOUT_MS) > 0, "producer timeout must be at least one tick");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(CONSUMER_PRIORITY > FIRST_PRODUCER_PRIORITY && CONSUMER_PRIORITY > SECOND_PRODUCER_PRIORITY,
+              "consumer must preempt producers");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(FIRST_PRODUCER_PRIORITY > SECOND_PRODUCER_PRIORITY,
+              "shorter period must have higher priority (rate monotonic)");
 
 typedef enum {
     kSensorFirst,
@@ -45,12 +58,12 @@ typedef struct {
 
 static const ProducerConfig kProducerConfigs[] = {
     [kSensorFirst] = {.sensor = kSensorFirst,
-                      .periodMs = kFirstProducerPeriodMs,
-                      .priority = kFirstProducerPriority,
+                      .periodMs = FIRST_PRODUCER_PERIOD_MS,
+                      .priority = FIRST_PRODUCER_PRIORITY,
                       .name = "ProducerFirst"},
     [kSensorSecond] = {.sensor = kSensorSecond,
-                       .periodMs = kSecondProducerPeriodMs,
-                       .priority = kSecondProducerPriority,
+                       .periodMs = SECOND_PRODUCER_PERIOD_MS,
+                       .priority = SECOND_PRODUCER_PRIORITY,
                        .name = "ProducerSecond"},
 };
 
@@ -74,7 +87,7 @@ static void producerTask(void* params) {
             .timestampTicks = xTaskGetTickCount(),
         };
         ++seq;
-        const BaseType_t result = xQueueSend(sensorQueueHandle, &reading, pdMS_TO_TICKS(kProducerTimeoutMs));
+        const BaseType_t result = xQueueSend(sensorQueueHandle, &reading, pdMS_TO_TICKS(PRODUCER_TIMEOUT_MS));
         if (result != pdPASS) {
             printf("[%s] Queue full, reading dropped...\n", config->name);
         }
@@ -137,7 +150,7 @@ void app_main(void) {
         printf("Failed to create sensor queue...\n");
         abort();
     }
-    createTask(consumerTask, "Consumer", kTaskStackSizeBytes, NULL, kConsumerPriority, NULL);
+    createTask(consumerTask, "Consumer", kTaskStackSizeBytes, NULL, CONSUMER_PRIORITY, NULL);
     const size_t producerCount = sizeof(kProducerConfigs) / sizeof(kProducerConfigs[0]);
     for (size_t i = 0; i < producerCount; ++i) {
         const ProducerConfig* config = &kProducerConfigs[i];
