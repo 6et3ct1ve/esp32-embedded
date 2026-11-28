@@ -56,6 +56,12 @@ typedef struct {
     const char* name;
 } ProducerConfig;
 
+typedef struct {
+    uint32_t nextSeq;
+    TickType_t lastRxTicks;
+    bool silent;
+} SensorState;
+
 static const ProducerConfig kProducerConfigs[] = {
     [kSensorFirst] = {.sensor = kSensorFirst,
                       .periodMs = FIRST_PRODUCER_PERIOD_MS,
@@ -106,31 +112,54 @@ static const char* sensorName(SensorId sensorId) {
     return "Unknown";
 }
 
+// cppcheck assumes uint32_t is unsigned int; on Xtensa it is unsigned long, so PRIu32 ("lu") is correct.
+static void handleReading(SensorState* state, const SensorReading* reading) {
+    if (reading->seq > state->nextSeq) {
+        // cppcheck-suppress invalidPrintfArgType_uint
+        printf("[Consumer] Sensor %s: %" PRIu32 " readings lost...\n", sensorName(reading->sensor),
+               reading->seq - state->nextSeq);
+    }
+    state->nextSeq = reading->seq + 1;
+    state->lastRxTicks = xTaskGetTickCount();
+    if (state->silent) {
+        state->silent = false;
+        printf("[Consumer] Sensor %s: back online...\n", sensorName(reading->sensor));
+    }
+    // cppcheck-suppress invalidPrintfArgType_uint
+    printf("[Consumer] Sensor %s: #%" PRIu32 " value %" PRIu8 ", read at %" PRIu32 " ms...\n",
+           sensorName(reading->sensor), reading->seq, reading->value, pdTICKS_TO_MS(reading->timestampTicks));
+}
+
+static void checkSilence(SensorState states[]) {
+    const TickType_t now = xTaskGetTickCount();
+    for (size_t i = 0; i < kSensorCount; ++i) {
+        const uint32_t windowMs = SILENCE_PERIODS * kProducerConfigs[i].periodMs;
+        if (!states[i].silent && (TickType_t)(now - states[i].lastRxTicks) >= pdMS_TO_TICKS(windowMs)) {
+            states[i].silent = true;
+            // cppcheck-suppress invalidPrintfArgType_uint
+            printf("[Consumer] Sensor %s: no data for %" PRIu32 " ms...\n", sensorName((SensorId)i), windowMs);
+        }
+    }
+}
+
 static void consumerTask(void* params) {
     (void)params;
-    // cppcheck assumes uint32_t is unsigned int; on Xtensa it is unsigned long, so PRIu32 ("lu") is correct.
-    uint32_t nextSeq[kSensorCount] = {0};
+    SensorState states[kSensorCount] = {0};
+    const TickType_t start = xTaskGetTickCount();
+    for (size_t i = 0; i < kSensorCount; ++i) {
+        states[i].lastRxTicks = start;
+    }
     while (true) {
         SensorReading reading = {0};
-        const BaseType_t result = xQueueReceive(sensorQueueHandle, &reading, pdMS_TO_TICKS(kConsumerTimeoutMs));
-        if (result != pdPASS) {
-            // cppcheck-suppress invalidPrintfArgType_uint
-            printf("[Consumer] No data for %" PRIu32 " ms...\n", kConsumerTimeoutMs);
-            continue;
+        const BaseType_t result = xQueueReceive(sensorQueueHandle, &reading, pdMS_TO_TICKS(CONSUMER_TIMEOUT_MS));
+        if (result == pdPASS) {
+            if (reading.sensor < kSensorCount) {
+                handleReading(&states[reading.sensor], &reading);
+            } else {
+                printf("[Consumer] Unknown sensor %d, reading dropped...\n", reading.sensor);
+            }
         }
-        if (reading.sensor >= kSensorCount) {
-            printf("[Consumer] Unknown sensor %d, reading dropped...\n", reading.sensor);
-            continue;
-        }
-        if (reading.seq > nextSeq[reading.sensor]) {
-            // cppcheck-suppress invalidPrintfArgType_uint
-            printf("[Consumer] Sensor %s: %" PRIu32 " readings lost...\n", sensorName(reading.sensor),
-                   reading.seq - nextSeq[reading.sensor]);
-        }
-        nextSeq[reading.sensor] = reading.seq + 1;
-        // cppcheck-suppress invalidPrintfArgType_uint
-        printf("[Consumer] Sensor %s: #%" PRIu32 " value %" PRIu8 ", read at %" PRIu32 " ms...\n",
-               sensorName(reading.sensor), reading.seq, reading.value, pdTICKS_TO_MS(reading.timestampTicks));
+        checkSilence(states);
     }
 }
 
