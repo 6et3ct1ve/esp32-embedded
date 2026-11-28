@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "esp_random.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -126,6 +127,7 @@ static void createTask(TaskFunction_t taskFunction, const char* taskName, uint32
         xTaskCreatePinnedToCore(taskFunction, taskName, stackSizeBytes, params, priority, taskHandle, kAppCore);
     if (result != pdPASS) {
         printf("Failed to create task %s...\n", taskName);
+        abort();
     }
 }
 
@@ -133,7 +135,7 @@ void app_main(void) {
     sensorQueueHandle = xQueueCreate(kQueueLength, sizeof(SensorReading));
     if (sensorQueueHandle == NULL) {
         printf("Failed to create sensor queue...\n");
-        return;
+        abort();
     }
     createTask(consumerTask, "Consumer", kTaskStackSizeBytes, NULL, kConsumerPriority, NULL);
     const size_t producerCount = sizeof(kProducerConfigs) / sizeof(kProducerConfigs[0]);
@@ -141,7 +143,7 @@ void app_main(void) {
         const ProducerConfig* config = &kProducerConfigs[i];
         if (config->sensor != (SensorId)i || config->name == NULL) {
             printf("Invalid producer config at row %zu...\n", i);
-            continue;
+            abort();
         }
         createTask(producerTask, config->name, kTaskStackSizeBytes, (void*)config, config->priority, NULL);
     }
