@@ -78,4 +78,33 @@ static const SafeStateInfo kStateInfos[] = {
 // NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
 static_assert(sizeof(kStateInfos) / sizeof(kStateInfos[0]) == kStateCount, "kStateInfos must have one row per state");
 
+static const SafeTransition kTransitions[kStateCount][kEventCount] = {
+    [kStateLocked] =
+        {
+            [kEventShort] = {kActionAdvance, kStateGotShort1},
+            [kEventLong] = {kActionReject, kStateLocked},
+            [kEventTooLong] = {kActionReject, kStateLocked},
+        },
+    [kStateGotShort1] =
+        {
+            [kEventPress] = {kActionRestartTimeout, kStateGotShort1},
+            [kEventShort] = {kActionAdvance, kStateGotShort2},
+            [kEventLong] = {kActionReject, kStateLocked},
+            [kEventTooLong] = {kActionReject, kStateLocked},
+            [kEventTimeout] = {kActionReject, kStateLocked},
+        },
+    [kStateGotShort2] =
+        {
+            [kEventPress] = {kActionRestartTimeout, kStateGotShort2},
+            [kEventShort] = {kActionReject, kStateLocked},
+            [kEventLong] = {kActionAdvance, kStateOpen},
+            [kEventTooLong] = {kActionReject, kStateLocked},
+            [kEventTimeout] = {kActionReject, kStateLocked},
+        },
+    [kStateOpen] =
+        {
+            [kEventTimeout] = {kActionAdvance, kStateLocked},
+        },
+};
+
 void app_main(void) {}
