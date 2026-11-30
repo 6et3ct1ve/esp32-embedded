@@ -137,4 +137,16 @@ static void enterState(SafeFsm* fsm, SafeState state) {
     ESP_ERROR_CHECK(gpio_set_level(kLedGpio, kStateInfos[state].ledLevel));
 }
 
+static TickType_t ticksLeft(const SafeFsm* fsm) {
+    const TickType_t timeout = kStateInfos[fsm->state].timeout;
+    if (timeout == portMAX_DELAY) {
+        return timeout;
+    }
+    const TickType_t elapsed = xTaskGetTickCount() - fsm->timeoutStartTicks;
+    if (elapsed >= timeout) {
+        return 0;
+    }
+    return timeout - elapsed;
+}
+
 void app_main(void) {}
