@@ -33,4 +33,21 @@ static_assert(BUTTON_TASK_PRIORITY < SAFE_TASK_PRIORITY, "safe priority must be 
 // NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
 static_assert(pdMS_TO_TICKS(DEBOUNCE_TIME_MS) > 0, "debounce window must be at least one tick");
 
+typedef enum {
+    kEventPress,
+    kEventShort,
+    kEventLong,
+    kEventTooLong,
+    kEventTimeout,
+    kEventCount,
+} SafeEvent;
+
+typedef enum {
+    kStateLocked,
+    kStateGotShort1,
+    kStateGotShort2,
+    kStateOpen,
+    kStateCount,
+} SafeState;
+
 void app_main(void) {}
