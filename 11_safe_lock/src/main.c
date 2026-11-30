@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include "driver/gpio.h"
+#include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -123,6 +124,17 @@ static const char* eventName(SafeEvent event) {
             break;
     }
     return "Unknown";
+}
+
+typedef struct {
+    SafeState state;
+    TickType_t timeoutStartTicks;
+} SafeFsm;
+
+static void enterState(SafeFsm* fsm, SafeState state) {
+    fsm->state = state;
+    fsm->timeoutStartTicks = xTaskGetTickCount();
+    ESP_ERROR_CHECK(gpio_set_level(kLedGpio, kStateInfos[state].ledLevel));
 }
 
 void app_main(void) {}
