@@ -107,4 +107,22 @@ static const SafeTransition kTransitions[kStateCount][kEventCount] = {
         },
 };
 
+static const char* eventName(SafeEvent event) {
+    switch (event) {
+        case kEventPress:
+            return "Press";
+        case kEventShort:
+            return "Short";
+        case kEventLong:
+            return "Long";
+        case kEventTooLong:
+            return "TooLong";
+        case kEventTimeout:
+            return "Timeout";
+        case kEventCount:
+            break;
+    }
+    return "Unknown";
+}
+
 void app_main(void) {}
