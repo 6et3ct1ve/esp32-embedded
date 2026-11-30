@@ -62,4 +62,20 @@ typedef struct {
     SafeState next;
 } SafeTransition;
 
+typedef struct {
+    const char* name;
+    TickType_t timeout;
+    uint32_t ledLevel;
+} SafeStateInfo;
+
+static const SafeStateInfo kStateInfos[] = {
+    [kStateLocked] = {.name = "Locked", .timeout = portMAX_DELAY, .ledLevel = 0},
+    [kStateGotShort1] = {.name = "GotShort1", .timeout = pdMS_TO_TICKS(INPUT_TIMEOUT_MS), .ledLevel = 0},
+    [kStateGotShort2] = {.name = "GotShort2", .timeout = pdMS_TO_TICKS(INPUT_TIMEOUT_MS), .ledLevel = 0},
+    [kStateOpen] = {.name = "Open", .timeout = pdMS_TO_TICKS(OPEN_TIME_MS), .ledLevel = 1},
+};
+
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(sizeof(kStateInfos) / sizeof(kStateInfos[0]) == kStateCount, "kStateInfos must have one row per state");
+
 void app_main(void) {}
