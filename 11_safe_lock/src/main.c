@@ -22,4 +22,15 @@ static const uint32_t kTaskStackSizeBytes = 3072;
 
 static const BaseType_t kAppCore = 1;
 
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(DEBOUNCE_TIME_MS < SHORT_PRESS_MAX_MS, "debounce window must be shorter than a short press");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(SHORT_PRESS_MAX_MS < LONG_PRESS_MAX_MS, "short press must be shorter than a long press");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(LONG_PRESS_MAX_MS < INPUT_TIMEOUT_MS, "long press must be shorter than the input timeout");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(BUTTON_TASK_PRIORITY < SAFE_TASK_PRIORITY, "safe priority must be higher than button priority");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(pdMS_TO_TICKS(DEBOUNCE_TIME_MS) > 0, "debounce window must be at least one tick");
+
 void app_main(void) {}
