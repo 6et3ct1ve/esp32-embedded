@@ -50,4 +50,16 @@ typedef enum {
     kStateCount,
 } SafeState;
 
+typedef enum {
+    kActionIgnore,
+    kActionAdvance,
+    kActionReject,
+    kActionRestartTimeout,
+} SafeAction;
+
+typedef struct {
+    SafeAction action;
+    SafeState next;
+} SafeTransition;
+
 void app_main(void) {}
