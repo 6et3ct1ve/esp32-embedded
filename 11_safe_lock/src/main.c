@@ -1,3 +1,4 @@
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include "driver/gpio.h"
@@ -147,6 +148,8 @@ static uint8_t edgeQueueStorage[EDGE_QUEUE_LENGTH * sizeof(gpio_num_t)];
 static StaticQueue_t edgeQueueControl;
 static QueueHandle_t edgeQueue = NULL;
 
+static atomic_bool eventLost = false;
+
 static void enterState(SafeFsm* fsm, SafeState state) {
     fsm->state = state;
     fsm->timeoutStartTicks = xTaskGetTickCount();
@@ -215,6 +218,12 @@ static void safeTask(void* params) {
         if (result != pdPASS) {
             event = kEventTimeout;
         }
+        if (atomic_exchange(&eventLost, false) && fsm.state != kStateOpen) {
+            ESP_LOGW(kTag, "%s: event lost, input reset", kStateInfos[fsm.state].name);
+            fsm.pressArmed = false;
+            enterState(&fsm, kStateLocked);
+            continue;
+        }
         dispatch(&fsm, event);
     }
 }
@@ -240,6 +249,7 @@ static SafeEvent classifyPress(uint32_t durationMs) {
 
 static void sendEvent(SafeEvent event) {
     if (xQueueSend(eventQueue, &event, 0) != pdPASS) {
+        atomic_store(&eventLost, true);
         ESP_LOGW(kTag, "Event queue full, %s dropped", eventName(event));
     }
 }
