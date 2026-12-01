@@ -1,0 +1,103 @@
+14:03:26.985 > ESP-ROM:esp32s3-20210327
+14:03:26.999 > Build:Mar 27 2021
+14:03:26.999 > rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+14:03:26.999 > SPIWP:0xee
+14:03:26.999 > mode:DIO, clock div:1
+14:03:26.999 > load:0x3fce3808,len:0x4bc
+14:03:27.006 > load:0x403c9700,len:0xbd8
+14:03:27.006 > load:0x403cc700,len:0x2a0c
+14:03:27.006 > entry 0x403c98d0
+14:03:27.046 > I (61) cpu_start: Multicore app
+14:03:27.063 > I (70) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+14:03:27.063 > I (70) cpu_start: Pro cpu start user code
+14:03:27.063 > I (70) cpu_start: cpu freq: 160000000 Hz
+14:03:27.074 > I (72) app_init: Application information:
+14:03:27.074 > I (75) app_init: Project name:     11_safe_lock
+14:03:27.074 > I (80) app_init: App version:      195e314
+14:03:27.085 > I (84) app_init: Compile time:     Dec  1 2026 12:01:59
+14:03:27.085 > I (89) app_init: ELF file SHA256:  8aa406689...
+14:03:27.096 > I (93) app_init: ESP-IDF:          6.1.0
+14:03:27.096 > I (96) efuse_init: Min chip rev:     v0.0
+14:03:27.096 > I (100) efuse_init: Max chip rev:     v0.99
+14:03:27.107 > I (104) efuse_init: Chip rev:         v0.2
+14:03:27.107 > I (108) heap_init: Initializing. RAM available for dynamic allocation:
+14:03:27.118 > I (114) heap_init: At 3FC94120 len 000555F0 (341 KiB): RAM
+14:03:27.118 > I (119) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+14:03:27.118 > I (125) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+14:03:27.130 > I (130) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+14:03:27.130 > I (136) spi_flash: detected chip: boya
+14:03:27.141 > I (139) spi_flash: flash io: dio
+14:03:27.141 > W (141) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+14:03:27.152 > I (154) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+14:03:27.163 > I (160) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+14:03:27.163 > I (167) main_task: Started on CPU0
+14:03:27.175 > I (187) main_task: Calling app_main()
+14:03:27.175 > I (187) main_task: Returned from app_main()
+14:03:32.743 > I (5757) safe: Locked: Press ignored
+14:03:32.903 > I (5917) safe: Locked --Short--> GotShort1
+14:03:33.114 > I (6127) safe: GotShort1: Press, timeout restarted
+14:03:33.233 > I (6247) safe: GotShort1 --Short--> GotShort2
+14:03:33.434 > I (6447) safe: GotShort2: Press, timeout restarted
+14:03:33.973 > I (6987) safe: GotShort2 --Long--> Open
+14:03:36.973 > I (9987) safe: Open --Timeout--> Locked
+14:03:38.433 > I (11447) safe: Locked: Press ignored
+14:03:41.023 > W (14037) safe: Locked --TooLong--> Locked
+14:03:42.163 > I (15177) safe: Locked: Press ignored
+14:03:43.603 > W (16617) safe: Locked --Long--> Locked
+14:03:46.673 > I (19687) safe: Locked: Press ignored
+14:03:46.833 > I (19847) safe: Locked --Short--> GotShort1
+14:03:47.004 > I (20017) safe: GotShort1: Press, timeout restarted
+14:03:48.024 > W (21037) safe: GotShort1 --Long--> Locked
+14:03:53.813 > I (26827) safe: Locked: Press ignored
+14:03:53.953 > I (26967) safe: Locked --Short--> GotShort1
+14:03:54.124 > I (27137) safe: GotShort1: Press, timeout restarted
+14:03:54.244 > I (27257) safe: GotShort1 --Short--> GotShort2
+14:03:54.434 > I (27447) safe: GotShort2: Press, timeout restarted
+14:03:54.563 > W (27577) safe: GotShort2 --Short--> Locked
+14:04:03.963 > I (36977) safe: Locked: Press ignored
+14:04:04.603 > W (37617) safe: Locked --Long--> Locked
+14:04:07.753 > I (40767) safe: Locked: Press ignored
+14:04:07.863 > I (40877) safe: Locked --Short--> GotShort1
+14:04:10.864 > W (43877) safe: GotShort1 --Timeout--> Locked
+14:04:13.453 > I (46467) safe: Locked: Press ignored
+14:04:13.564 > I (46577) safe: Locked --Short--> GotShort1
+14:04:13.704 > I (46717) safe: GotShort1: Press, timeout restarted
+14:04:13.814 > I (46827) safe: GotShort1 --Short--> GotShort2
+14:04:13.944 > I (46957) safe: GotShort2: Press, timeout restarted
+14:04:14.683 > I (47697) safe: GotShort2 --Long--> Open
+14:04:15.533 > I (48547) safe: Open: Press ignored
+14:04:15.624 > I (48637) safe: Open: Short without its press ignored
+14:04:15.723 > I (48737) safe: Open: Press ignored
+14:04:15.824 > I (48837) safe: Open: Short without its press ignored
+14:04:16.093 > I (49107) safe: Open: Press ignored
+14:04:17.404 > I (50417) safe: Open: Long without its press ignored
+14:04:17.683 > I (50697) safe: Open --Timeout--> Locked
+14:04:23.033 > I (56047) safe: Locked: Press ignored
+14:04:23.164 > I (56177) safe: Locked --Short--> GotShort1
+14:04:23.324 > I (56337) safe: GotShort1: Press, timeout restarted
+14:04:23.444 > I (56457) safe: GotShort1 --Short--> GotShort2
+14:04:25.624 > I (58637) safe: GotShort2: Press, timeout restarted
+14:04:26.293 > I (59307) safe: GotShort2 --Long--> Open
+14:04:29.293 > I (62307) safe: Open --Timeout--> Locked
+14:04:40.963 > I (73977) safe: Locked: Press ignored
+14:04:41.104 > I (74117) safe: Locked --Short--> GotShort1
+14:04:41.314 > I (74327) safe: GotShort1: Press, timeout restarted
+14:04:41.484 > I (74497) safe: GotShort1 --Short--> GotShort2
+14:04:41.644 > I (74657) safe: GotShort2: Press, timeout restarted
+14:04:44.434 > W (77447) safe: GotShort2 --TooLong--> Locked
+14:04:45.373 > I (78387) safe: Locked: Press ignored
+14:04:45.524 > I (78537) safe: Locked --Short--> GotShort1
+14:04:45.704 > I (78717) safe: GotShort1: Press, timeout restarted
+14:04:45.824 > I (78837) safe: GotShort1 --Short--> GotShort2
+14:04:46.104 > I (79117) safe: GotShort2: Press, timeout restarted
+14:04:46.664 > I (79677) safe: GotShort2 --Long--> Open
+14:04:46.803 > I (79817) safe: Open: Press ignored
+14:04:49.663 > I (82677) safe: Open --Timeout--> Locked
+14:04:50.935 > I (83947) safe: Locked: TooLong without its press ignored
+14:05:07.083 > I (100097) safe: Locked: Press ignored
+14:05:07.254 > I (100267) safe: Locked --Short--> GotShort1
+14:05:07.425 > I (100437) safe: GotShort1: Press, timeout restarted
+14:05:07.554 > I (100567) safe: GotShort1 --Short--> GotShort2
+14:05:07.705 > I (100717) safe: GotShort2: Press, timeout restarted
+14:05:08.434 > I (101447) safe: GotShort2 --Long--> Open
+14:05:11.434 > I (104447) safe: Open --Timeout--> Locked
