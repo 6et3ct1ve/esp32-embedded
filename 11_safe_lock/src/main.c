@@ -24,14 +24,6 @@ static const int kButtonPressedLevel = 0;
 static const gpio_num_t kLedGpio = GPIO_NUM_16;
 static const gpio_num_t kButtonGpio = GPIO_NUM_17;
 
-static uint8_t eventQueueStorage[EVENT_QUEUE_LENGTH * sizeof(SafeEvent)];
-static StaticQueue_t eventQueueControl;
-static QueueHandle_t eventQueue = NULL;
-
-static uint8_t edgeQueueStorage[EDGE_QUEUE_LENGTH * sizeof(gpio_num_t)];
-static StaticQueue_t edgeQueueControl;
-static QueueHandle_t edgeQueue = NULL;
-
 static const uint32_t kTaskStackSizeBytes = 3072;
 
 static const char* const kTag = "safe";
@@ -146,6 +138,14 @@ typedef struct {
     TickType_t timeoutStartTicks;
 } SafeFsm;
 
+static uint8_t eventQueueStorage[EVENT_QUEUE_LENGTH * sizeof(SafeEvent)];
+static StaticQueue_t eventQueueControl;
+static QueueHandle_t eventQueue = NULL;
+
+static uint8_t edgeQueueStorage[EDGE_QUEUE_LENGTH * sizeof(gpio_num_t)];
+static StaticQueue_t edgeQueueControl;
+static QueueHandle_t edgeQueue = NULL;
+
 static void enterState(SafeFsm* fsm, SafeState state) {
     fsm->state = state;
     fsm->timeoutStartTicks = xTaskGetTickCount();
@@ -242,12 +242,12 @@ static void buttonTask(void* params) {
         while (xQueueReceive(edgeQueue, &gpio, pdMS_TO_TICKS(DEBOUNCE_TIME_MS)) == pdPASS) {
             // Bounce: keep draining edges until the line is quiet for the whole window.
         }
-        const bool nowPressed = gpio_get_level(kButtonGpio) == 0;
-        if (nowPressed == pressed) {
+        const int nowLevel = gpio_get_level(kButtonGpio);
+        if (nowLevel == level) {
             continue;
         }
-        pressed = nowPressed;
-        if (pressed) {
+        level = nowLevel;
+        if (level == kButtonPressedLevel) {
             pressStartTicks = xTaskGetTickCount();
             sendEvent(kEventPress);
         } else {
