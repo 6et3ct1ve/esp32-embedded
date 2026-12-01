@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdint.h>
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -184,6 +185,20 @@ static void dispatch(SafeFsm* fsm, SafeEvent event) {
                      kStateInfos[transition->next].name);
             enterState(fsm, transition->next);
             break;
+    }
+}
+
+static void safeTask(void* params) {
+    (void)params;
+    SafeFsm fsm = {0};
+    enterState(&fsm, kStateLocked);
+    while (true) {
+        SafeEvent event = kEventTimeout;
+        const BaseType_t result = xQueueReceive(eventQueue, &event, ticksLeft(&fsm));
+        if (result != pdPASS) {
+            event = kEventTimeout;
+        }
+        dispatch(&fsm, event);
     }
 }
 
