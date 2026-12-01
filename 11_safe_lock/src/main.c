@@ -1,6 +1,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "driver/gpio.h"
+#include "esp_attr.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -200,6 +201,15 @@ static void safeTask(void* params) {
         }
         dispatch(&fsm, event);
     }
+}
+
+static void IRAM_ATTR buttonIsr(void* arg) {
+    const gpio_num_t gpio = (gpio_num_t)(uintptr_t)arg;
+    BaseType_t higherPriorityTaskWoker = pdFALSE;
+    (void)xQueueSendFromISR(
+        edgeQueue, &gpio,
+        &higherPriorityTaskWoker);  // Full queue drops the edge: the task reads the pin level after the quiet window.
+    portYIELD_FROM_ISR(higherPriorityTaskWoker);
 }
 
 void app_main(void) {}
