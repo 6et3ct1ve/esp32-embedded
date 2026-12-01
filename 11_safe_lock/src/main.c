@@ -212,4 +212,14 @@ static void IRAM_ATTR buttonIsr(void* arg) {
     portYIELD_FROM_ISR(higherPriorityTaskWoker);
 }
 
+static SafeEvent classifyPress(uint32_t durationMs) {
+    if (durationMs < SHORT_PRESS_MAX_MS) {
+        return kEventShort;
+    }
+    if (durationMs <= LONG_PRESS_MAX_MS) {
+        return kEventLong;
+    }
+    return kEventTooLong;
+}
+
 void app_main(void) {}
