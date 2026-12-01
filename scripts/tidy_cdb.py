@@ -7,10 +7,12 @@ C_EXT = {".c"}
 CXX_EXT = {".cc", ".cpp", ".cxx"}
 
 # Same type sizes and macros as Xtensa GCC, on a 32-bit bare-metal target clang knows.
+# -nostdlibinc drops the host system headers but keeps clang's own builtin headers
+# (stdatomic.h, stddef.h, stdarg.h...): they rely on clang builtins, GCC's do not fit clang.
 TARGET = ["--target=i686-unknown-none-elf", "-U__i386__",
           "-D__XTENSA__=1", "-D__XTENSA_EL__=1", "-D__XTENSA_WINDOWED_ABI__=1",
           "-mlong-double-64", "-funsigned-char", "-fshort-wchar",
-          "-Wno-unknown-warning-option", "-nostdinc"]
+          "-Wno-unknown-warning-option", "-nostdlibinc"]
 
 @cache
 def project_compilers(project):
@@ -34,7 +36,10 @@ def system_includes(gcc, lang, specs):
     # Specs files (e.g. picolibc in ESP-IDF 6) change the C library headers, so pass them too.
     out = subprocess.run([gcc, *specs, f"-x{lang}", "-E", "-v", "-"], input="", capture_output=True, text=True).stderr
     block = out.split("#include <...> search starts here:")[1].split("End of search list.")[0]
-    return tuple(str(Path(p.strip()).resolve()) for p in block.strip().splitlines())
+    paths = (str(Path(p.strip()).resolve()) for p in block.strip().splitlines())
+    # GCC's own builtin headers (lib/gcc/<target>/<version>/include, include-fixed) rely on
+    # GCC builtins, e.g. its stdatomic.h fails in clang; clang uses its builtins instead.
+    return tuple(p for p in paths if "/lib/gcc/" not in p)
 
 CLANG_TIDY = shutil.which("clang-tidy-18") or shutil.which("clang-tidy") or sys.exit("clang-tidy not found")
 
