@@ -136,6 +136,7 @@ static const char* eventName(SafeEvent event) {
 typedef struct {
     SafeState state;
     TickType_t timeoutStartTicks;
+    bool pressArmed;
 } SafeFsm;
 
 static uint8_t eventQueueStorage[EVENT_QUEUE_LENGTH * sizeof(SafeEvent)];
@@ -168,6 +169,19 @@ static void dispatch(SafeFsm* fsm, SafeEvent event) {
     if (fsm->state >= kStateCount || event >= kEventCount) {
         ESP_LOGE(kTag, "Invalid state %d or event %d", (int)fsm->state, (int)event);
         return;
+    }
+    if (event == kEventPress) {
+        if (fsm->state == kStateOpen) {
+            fsm->pressArmed = false;
+        } else {
+            fsm->pressArmed = true;
+        }
+    } else if (event == kEventShort || event == kEventLong || event == kEventTooLong) {
+        if (!fsm->pressArmed) {
+            ESP_LOGI(kTag, "%s: %s without its press ignored", kStateInfos[fsm->state].name, eventName(event));
+            return;
+        }
+        fsm->pressArmed = false;
     }
     const SafeTransition* transition = &kTransitions[fsm->state][event];
     switch (transition->action) {
