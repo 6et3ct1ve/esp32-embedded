@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include "driver/gpio.h"
 #include "esp_err.h"
+#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -20,6 +21,8 @@ static const gpio_num_t kLedGpio = GPIO_NUM_16;
 static const gpio_num_t kButtonGpio = GPIO_NUM_17;
 
 static const uint32_t kTaskStackSizeBytes = 3072;
+
+static const char* const kTag = "safe";
 
 static const BaseType_t kAppCore = 1;
 
@@ -147,6 +150,33 @@ static TickType_t ticksLeft(const SafeFsm* fsm) {
         return 0;
     }
     return timeout - elapsed;
+}
+
+static void dispatch(SafeFsm* fsm, SafeEvent event) {
+    if (fsm->state >= kStateCount || event >= kEventCount) {
+        ESP_LOGE(kTag, "Invalid state %d or event %d", (int)fsm->state, (int)event);
+        return;
+    }
+    const SafeTransition* transition = &kTransitions[fsm->state][event];
+    switch (transition->action) {
+        case kActionIgnore:
+            ESP_LOGI(kTag, "%s: %s ignored", kStateInfos[fsm->state].name, eventName(event));
+            break;
+        case kActionRestartTimeout:
+            fsm->timeoutStartTicks = xTaskGetTickCount();
+            ESP_LOGI(kTag, "%s: %s, timeout restarted", kStateInfos[fsm->state].name, eventName(event));
+            break;
+        case kActionAdvance:
+            ESP_LOGI(kTag, "%s --%s--> %s", kStateInfos[fsm->state].name, eventName(event),
+                     kStateInfos[transition->next].name);
+            enterState(fsm, transition->next);
+            break;
+        case kActionReject:
+            ESP_LOGW(kTag, "%s --%s--> %s", kStateInfos[fsm->state].name, eventName(event),
+                     kStateInfos[transition->next].name);
+            enterState(fsm, transition->next);
+            break;
+    }
 }
 
 void app_main(void) {}
