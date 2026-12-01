@@ -20,6 +20,14 @@
 static const gpio_num_t kLedGpio = GPIO_NUM_16;
 static const gpio_num_t kButtonGpio = GPIO_NUM_17;
 
+static uint8_t eventQueueStorage[EVENT_QUEUE_LENGTH * sizeof(SafeEvent)];
+static StaticQueue_t eventQueueControl;
+static QueueHandle_t eventQueue = NULL;
+
+static uint8_t edgeQueueStorage[EDGE_QUEUE_LENGTH * sizeof(gpio_num_t)];
+static StaticQueue_t edgeQueueControl;
+static QueueHandle_t edgeQueue = NULL;
+
 static const uint32_t kTaskStackSizeBytes = 3072;
 
 static const char* const kTag = "safe";
