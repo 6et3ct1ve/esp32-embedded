@@ -256,6 +256,9 @@ static void sendEvent(SafeEvent event) {
 
 static void buttonTask(void* params) {
     (void)params;
+    ESP_ERROR_CHECK(gpio_install_isr_service(0));
+    // NOLINTNEXTLINE(performance-no-int-to-ptr): arg carries the pin number, never dereferenced (ESP-IDF idiom)
+    ESP_ERROR_CHECK(gpio_isr_handler_add(kButtonGpio, buttonIsr, (void*)(uintptr_t)kButtonGpio));
     int level = gpio_get_level(kButtonGpio);
     TickType_t pressStartTicks = 0;
     while (true) {
@@ -298,9 +301,6 @@ static void initGpio(void) {
         .intr_type = GPIO_INTR_ANYEDGE,
     };
     ESP_ERROR_CHECK(gpio_config(&buttonConfig));
-    ESP_ERROR_CHECK(gpio_install_isr_service(0));
-    // NOLINTNEXTLINE(performance-no-int-to-ptr): arg carries the pin number, never dereferenced (ESP-IDF idiom)
-    ESP_ERROR_CHECK(gpio_isr_handler_add(kButtonGpio, buttonIsr, (void*)(uintptr_t)kButtonGpio));
 }
 
 static void createTask(TaskFunction_t taskFunction, const char* taskName, uint32_t stackSizeBytes, void* params,
