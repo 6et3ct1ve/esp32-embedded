@@ -174,11 +174,8 @@ static void dispatch(SafeFsm* fsm, SafeEvent event) {
         return;
     }
     if (event == kEventPress) {
-        if (fsm->state == kStateOpen) {
-            fsm->pressArmed = false;
-        } else {
-            fsm->pressArmed = true;
-        }
+        // NOLINTNEXTLINE(readability-implicit-bool-conversion): false positive in C23, fixed in clang-tidy 20 (#113639)
+        fsm->pressArmed = (fsm->state != kStateOpen);
     } else if (event == kEventShort || event == kEventLong || event == kEventTooLong) {
         if (!fsm->pressArmed) {
             ESP_LOGI(kTag, "%s: %s without its press ignored", kStateInfos[fsm->state].name, eventName(event));
