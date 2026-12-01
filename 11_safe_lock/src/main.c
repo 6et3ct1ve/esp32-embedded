@@ -275,7 +275,32 @@ static void initGpio(void) {
     };
     ESP_ERROR_CHECK(gpio_config(&buttonConfig));
     ESP_ERROR_CHECK(gpio_install_isr_service(0));
+    // NOLINTNEXTLINE(performance-no-int-to-ptr): arg carries the pin number, never dereferenced (ESP-IDF idiom)
     ESP_ERROR_CHECK(gpio_isr_handler_add(kButtonGpio, buttonIsr, (void*)(uintptr_t)kButtonGpio));
 }
 
-void app_main(void) {}
+static void createTask(TaskFunction_t taskFunction, const char* taskName, uint32_t stackSizeBytes, void* params,
+                       UBaseType_t priority, TaskHandle_t* taskHandle) {
+    const BaseType_t result =
+        xTaskCreatePinnedToCore(taskFunction, taskName, stackSizeBytes, params, priority, taskHandle, kAppCore);
+    if (result != pdPASS) {
+        ESP_LOGE(kTag, "Failed to create task %s...", taskName);
+        abort();
+    }
+}
+
+void app_main(void) {
+    edgeQueue = xQueueCreateStatic(EDGE_QUEUE_LENGTH, sizeof(gpio_num_t), edgeQueueStorage, &edgeQueueControl);
+    if (edgeQueue == NULL) {
+        ESP_LOGE(kTag, "Failed to create edge queue...");
+        abort();
+    }
+    eventQueue = xQueueCreateStatic(EVENT_QUEUE_LENGTH, sizeof(SafeEvent), eventQueueStorage, &eventQueueControl);
+    if (eventQueue == NULL) {
+        ESP_LOGE(kTag, "Failed to create event queue...");
+        abort();
+    }
+    initGpio();
+    createTask(safeTask, "Safe", kTaskStackSizeBytes, NULL, SAFE_TASK_PRIORITY, NULL);
+    createTask(buttonTask, "Button", kTaskStackSizeBytes, NULL, BUTTON_TASK_PRIORITY, NULL);
+}
