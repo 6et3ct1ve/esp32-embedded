@@ -257,4 +257,25 @@ static void buttonTask(void* params) {
     }
 }
 
+static void initGpio(void) {
+    const gpio_config_t ledConfig = {
+        .pin_bit_mask = 1ULL << kLedGpio,
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&ledConfig));
+    const gpio_config_t buttonConfig = {
+        .pin_bit_mask = 1ULL << kButtonGpio,
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_ANYEDGE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&buttonConfig));
+    ESP_ERROR_CHECK(gpio_install_isr_service(0));
+    ESP_ERROR_CHECK(gpio_isr_handler_add(kButtonGpio, buttonIsr, (void*)(uintptr_t)kButtonGpio));
+}
+
 void app_main(void) {}
