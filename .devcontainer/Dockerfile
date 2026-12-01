@@ -5,7 +5,7 @@
 # Update:
 #   docker pull ubuntu:noble
 #   docker inspect --format='{{index .RepoDigests 0}}' ubuntu:noble
-FROM ubuntu:noble@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5
+FROM ubuntu:noble@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
 
 # Fail RUN steps when any command in a pipe fails, not only the last one.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
