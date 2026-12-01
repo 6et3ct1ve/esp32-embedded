@@ -19,6 +19,8 @@
 #define EDGE_QUEUE_LENGTH ((UBaseType_t)16)
 #define EVENT_QUEUE_LENGTH ((UBaseType_t)8)
 
+static const int kButtonPressedLevel = 0;
+
 static const gpio_num_t kLedGpio = GPIO_NUM_16;
 static const gpio_num_t kButtonGpio = GPIO_NUM_17;
 
@@ -220,6 +222,39 @@ static SafeEvent classifyPress(uint32_t durationMs) {
         return kEventLong;
     }
     return kEventTooLong;
+}
+
+static void sendEvent(SafeEvent event) {
+    if (xQueueSend(eventQueue, &event, 0) != pdPASS) {
+        ESP_LOGW(kTag, "Event queue full, %s dropped", eventName(event));
+    }
+}
+
+static void buttonTask(void* params) {
+    (void)params;
+    int level = gpio_get_level(kButtonGpio);
+    TickType_t pressStartTicks = 0;
+    while (true) {
+        gpio_num_t gpio = kButtonGpio;
+        if (xQueueReceive(edgeQueue, &gpio, portMAX_DELAY) != pdPASS) {
+            continue;
+        }
+        while (xQueueReceive(edgeQueue, &gpio, pdMS_TO_TICKS(DEBOUNCE_TIME_MS)) == pdPASS) {
+            // Bounce: keep draining edges until the line is quiet for the whole window.
+        }
+        const bool nowPressed = gpio_get_level(kButtonGpio) == 0;
+        if (nowPressed == pressed) {
+            continue;
+        }
+        pressed = nowPressed;
+        if (pressed) {
+            pressStartTicks = xTaskGetTickCount();
+            sendEvent(kEventPress);
+        } else {
+            const uint32_t durationMs = pdTICKS_TO_MS(xTaskGetTickCount() - pressStartTicks);
+            sendEvent(classifyPress(durationMs));
+        }
+    }
 }
 
 void app_main(void) {}
