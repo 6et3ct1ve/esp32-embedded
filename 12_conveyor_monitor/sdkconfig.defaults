@@ -1,0 +1,2 @@
+# FreeRTOS tick 1 ms (default 100 Hz = 10 ms): log timestamps and periods with ms resolution.
+CONFIG_FREERTOS_HZ=1000
