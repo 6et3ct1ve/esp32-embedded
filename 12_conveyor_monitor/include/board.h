@@ -1,7 +1,7 @@
 #pragma once
 
-#include "driver/gpio.h"
 #include "hal/adc_types.h"
+#include "soc/gpio_num.h"
 
 #define PART_BUTTON_GPIO GPIO_NUM_17
 #define ESTOP_BUTTON_GPIO GPIO_NUM_0
