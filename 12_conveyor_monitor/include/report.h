@@ -14,30 +14,29 @@
 typedef enum {
     REPORT_OK,
     REPORT_BUSY,              ///< mutex not taken within REPORT_MUTEX_TIMEOUT_MS
-    REPORT_HALTED,            ///< system halted, write rejected
-    REPORT_ALREADY_APPENDED,  ///< current line already has its addition
+    REPORT_HALTED,            ///< write rejected after halt
+    REPORT_ALREADY_APPENDED,  ///< also returned before the first line
 } report_status_t;
 
-/** @brief Shared report line, guarded by its own mutex. */
 typedef struct {
     char text[REPORT_LEN];
-    bool appended;              ///< ADC already added to the current line
+    bool appended;
     const atomic_bool *halted;  ///< owned elsewhere, read under the mutex
     SemaphoreHandle_t mutex;
     StaticSemaphore_t mutex_storage;
 } report_t;
 
-/** @brief Creates the mutex in place; the report must not be copied afterwards. */
+/** @brief Must not be copied afterwards: the mutex lives inside. */
 void report_init(report_t *report, const atomic_bool *halted);
 
-/** @brief Replaces the line and allows one append. @return OK, BUSY or HALTED. */
+/** @brief Allows one append. @return OK, BUSY or HALTED. */
 report_status_t report_write_line(report_t *report, const char *line);
 
-/** @brief Appends to the current line once. @return OK, BUSY, HALTED or ALREADY_APPENDED. */
+/** @return OK, BUSY, HALTED or ALREADY_APPENDED. */
 report_status_t report_append(report_t *report, const char *text);
 
-/** @brief Replaces the line ignoring the halted flag; the caller retries on BUSY. @return OK or BUSY. */
+/** @brief Ignores the halted flag; retry on BUSY. @return OK or BUSY. */
 report_status_t report_write_halted(report_t *report, const char *text);
 
-/** @brief Copies the line into out, truncated to out_size. @return OK or BUSY. */
+/** @brief Truncates to out_size, always NUL-terminated. @return OK or BUSY. */
 report_status_t report_copy(report_t *report, char *out, size_t out_size);
