@@ -22,3 +22,7 @@ CheckOptions:
     value: UPPER_CASE
   - key: readability-identifier-naming.EnumConstantPrefix
     value: ''
+
+# No Annex K (*_s) in newlib: every memcpy/snprintf would be flagged with no fix.
+Checks: >
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
