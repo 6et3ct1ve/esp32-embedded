@@ -22,8 +22,8 @@ esp_err_t adc_reader_init(adc_reader_t *reader, adc_unit_t unit, adc_channel_t c
 /**
  * @brief Averages several raw samples and converts them to millivolts.
  *
- * @param[out] mv Calibrated voltage, set only on ESP_OK.
+ * @param[out] voltage_mv Calibrated voltage, set only on ESP_OK.
  * @return ESP_OK, or the driver error.
  * @note Not thread-safe: call from one task only.
  */
-esp_err_t adc_reader_read_mv(const adc_reader_t *reader, int *mv);
+esp_err_t adc_reader_read_mv(const adc_reader_t *reader, int *voltage_mv);

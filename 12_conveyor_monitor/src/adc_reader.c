@@ -10,6 +10,7 @@
 static const char *const TAG = "adc_reader";
 
 esp_err_t adc_reader_init(adc_reader_t *reader, adc_unit_t unit, adc_channel_t channel) {
+    // cppcheck-suppress unreadVariable ; assigned by ESP_GOTO_ON_ERROR
     esp_err_t ret = ESP_OK;
     adc_oneshot_unit_init_cfg_t config_unit = {.unit_id = unit};
     ESP_RETURN_ON_ERROR(adc_oneshot_new_unit(&config_unit, &reader->adc_handle), TAG, "create unit");
@@ -28,7 +29,7 @@ cleanup:
     return ret;
 }
 
-esp_err_t adc_reader_read_mv(const adc_reader_t *reader, int *mv) {
+esp_err_t adc_reader_read_mv(const adc_reader_t *reader, int *voltage_mv) {
     int32_t sum = 0;
     for (int32_t i = 0; i < ADC_SAMPLES; i++) {
         int raw = 0;
@@ -36,6 +37,6 @@ esp_err_t adc_reader_read_mv(const adc_reader_t *reader, int *mv) {
         sum += raw;
     }
     const int32_t average = sum / ADC_SAMPLES;
-    ESP_RETURN_ON_ERROR(adc_cali_raw_to_voltage(reader->cali_handle, average, mv), TAG, "to mv");
+    ESP_RETURN_ON_ERROR(adc_cali_raw_to_voltage(reader->cali_handle, average, voltage_mv), TAG, "to mv");
     return ESP_OK;
 }
