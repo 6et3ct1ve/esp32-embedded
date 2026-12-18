@@ -32,6 +32,9 @@
 
 #define TASK_STACK_BYTES UINT32_C(3072)
 
+// Worst case of both formats: max uint32_t values and min int voltage.
+#define LONGEST_REPORT "parts=4294967295 rate=4294967295/min | adc=-2147483648 mV"
+
 // NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
 static_assert(REPORT_MUTEX_TIMEOUT_MS < REPORT_PERIOD_MS, "mutex wait must fit in a report period");
 // NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
@@ -42,6 +45,8 @@ static_assert(ADC_WAIT_TIMEOUT_MS > REPORT_PERIOD_MS, "adc task must wait longer
 static_assert(ESTOP_TASK_PRIORITY > REARM_TASK_PRIORITY && REARM_TASK_PRIORITY > REPORT_TASK_PRIORITY &&
                   REARM_TASK_PRIORITY > ADC_TASK_PRIORITY,
               "e-stop above rearm, rearm above report and adc");
+// NOLINTNEXTLINE(readability-implicit-bool-conversion): C comparison yields int
+static_assert(sizeof(LONGEST_REPORT) <= REPORT_LEN, "report buffer too short for the longest line");
 
 static const char *const TAG = "conveyor";
 
