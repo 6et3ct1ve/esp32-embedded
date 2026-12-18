@@ -25,7 +25,7 @@ esp_err_t adc_reader_init(adc_reader_t *reader, adc_unit_t unit, adc_channel_t c
     return ESP_OK;
 
 cleanup:
-    adc_oneshot_del_unit(reader->adc_handle);
+    (void)adc_oneshot_del_unit(reader->adc_handle);
     return ret;
 }
 

@@ -2,7 +2,6 @@
 
 #include <stdatomic.h>
 #include <stdbool.h>
-#include <stddef.h>
 #include <string.h>
 
 #include "freertos/FreeRTOS.h"
@@ -20,7 +19,6 @@ static void copy_truncated(char *dst, size_t dst_size, const char *src) {
         return;
     }
     const size_t len = strnlen(src, dst_size - 1);
-    // NOLINTNEXTLINE(clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
     memcpy(dst, src, len);
     dst[len] = '\0';
 }
