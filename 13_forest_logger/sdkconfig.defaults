@@ -1,0 +1,5 @@
+# Automatic light sleep: PM + tickless idle; esp_pm_configure() turns it on at runtime.
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+# Mode stats (esp_pm_dump_locks) to prove the chip really slept.
+CONFIG_PM_PROFILING=y
