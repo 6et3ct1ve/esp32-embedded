@@ -1,0 +1,442 @@
+12:09:55.863 > ESP-ROM:esp32s3-20210327
+12:09:55.877 > Build:Mar 27 2021
+12:09:55.878 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:09:55.878 > SPIWP:0xee
+12:09:55.878 > mode:DIO, clock div:1
+12:09:55.878 > load:0x3fce3808,len:0x4bc
+12:09:55.884 > load:0x403c9700,len:0xbd8
+12:09:55.884 > load:0x403cc700,len:0x2a0c
+12:09:55.884 > entry 0x403c98d0
+12:09:55.931 > I (68) cpu_start: Multicore app
+12:09:55.949 > I (76) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:09:55.949 > I (77) cpu_start: Pro cpu start user code
+12:09:55.949 > I (77) cpu_start: cpu freq: 160000000 Hz
+12:09:55.958 > I (78) app_init: Application information:
+12:09:55.958 > I (82) app_init: Project name:     13_forest_logger
+12:09:55.958 > I (87) app_init: App version:      714f614
+12:09:55.970 > I (91) app_init: Compile time:     Dec 23 2026 10:07:06
+12:09:55.970 > I (96) app_init: ELF file SHA256:  7da1f6ec8...
+12:09:55.981 > I (100) app_init: ESP-IDF:          6.1.0
+12:09:55.981 > I (104) efuse_init: Min chip rev:     v0.0
+12:09:55.981 > I (107) efuse_init: Max chip rev:     v0.99
+12:09:55.992 > I (111) efuse_init: Chip rev:         v0.2
+12:09:55.992 > I (115) heap_init: Initializing. RAM available for dynamic allocation:
+12:09:56.003 > I (122) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:09:56.003 > I (127) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:09:56.003 > I (132) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:09:56.014 > I (137) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:09:56.014 > I (143) spi_flash: detected chip: boya
+12:09:56.025 > I (146) spi_flash: flash io: dio
+12:09:56.025 > W (149) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:09:56.036 > I (162) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:09:56.045 > I (167) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:09:56.049 > I (186) main_task: Started on CPU0
+12:09:56.058 > I (196) main_task: Calling app_main()
+12:09:56.058 > I (196) logger: first boot
+12:10:06.060 > ESP-ROM:esp32s3-20210327
+12:10:06.075 > Build:Mar 27 2021
+12:10:06.075 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:06.075 > pro cpu reset by JTAG
+12:10:06.075 > SPIWP:0xee
+12:10:06.075 > mode:DIO, clock div:1
+12:10:06.075 > load:0x3fce3808,len:0x4bc
+12:10:06.084 > load:0x403c9700,len:0xbd8
+12:10:06.084 > load:0x403cc700,len:0x2a0c
+12:10:06.084 > entry 0x403c98d0
+12:10:06.130 > I (70) cpu_start: Multicore app
+12:10:06.146 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:06.147 > I (79) cpu_start: Pro cpu start user code
+12:10:06.147 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:06.158 > I (80) app_init: Application information:
+12:10:06.158 > I (84) app_init: Project name:     13_forest_logger
+12:10:06.158 > I (89) app_init: App version:      714f614
+12:10:06.169 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:06.169 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:06.180 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:06.180 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:06.180 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:06.191 > I (113) efuse_init: Chip rev:         v0.2
+12:10:06.191 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:06.202 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:06.202 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:06.202 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:06.214 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:06.214 > I (145) spi_flash: detected chip: boya
+12:10:06.224 > I (148) spi_flash: flash io: dio
+12:10:06.224 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:06.235 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:06.244 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:06.248 > I (187) main_task: Started on CPU0
+12:10:06.258 > I (197) main_task: Calling app_main()
+12:10:06.258 > I (197) logger: check #1: 3176 mV
+12:10:16.278 > ESP-ROM:esp32s3-20210327
+12:10:16.292 > Build:Mar 27 2021
+12:10:16.292 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:16.292 > pro cpu reset by JTAG
+12:10:16.292 > SPIWP:0xee
+12:10:16.292 > mode:DIO, clock div:1
+12:10:16.292 > load:0x3fce3808,len:0x4bc
+12:10:16.301 > load:0x403c9700,len:0xbd8
+12:10:16.301 > load:0x403cc700,len:0x2a0c
+12:10:16.301 > entry 0x403c98d0
+12:10:16.348 > I (70) cpu_start: Multicore app
+12:10:16.364 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:16.364 > I (79) cpu_start: Pro cpu start user code
+12:10:16.364 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:16.375 > I (80) app_init: Application information:
+12:10:16.375 > I (84) app_init: Project name:     13_forest_logger
+12:10:16.375 > I (89) app_init: App version:      714f614
+12:10:16.386 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:16.386 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:16.397 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:16.397 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:16.397 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:16.409 > I (113) efuse_init: Chip rev:         v0.2
+12:10:16.409 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:16.420 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:16.420 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:16.420 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:16.431 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:16.431 > I (145) spi_flash: detected chip: boya
+12:10:16.442 > I (148) spi_flash: flash io: dio
+12:10:16.442 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:16.453 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:16.462 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:16.466 > I (187) main_task: Started on CPU0
+12:10:16.476 > I (197) main_task: Calling app_main()
+12:10:16.476 > I (197) logger: check #2: 3176 mV
+12:10:26.487 > ESP-ROM:esp32s3-20210327
+12:10:26.501 > Build:Mar 27 2021
+12:10:26.501 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:26.501 > pro cpu reset by JTAG
+12:10:26.501 > SPIWP:0xee
+12:10:26.501 > mode:DIO, clock div:1
+12:10:26.501 > load:0x3fce3808,len:0x4bc
+12:10:26.510 > load:0x403c9700,len:0xbd8
+12:10:26.510 > load:0x403cc700,len:0x2a0c
+12:10:26.510 > entry 0x403c98d0
+12:10:26.556 > I (70) cpu_start: Multicore app
+12:10:26.574 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:26.574 > I (79) cpu_start: Pro cpu start user code
+12:10:26.574 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:26.585 > I (80) app_init: Application information:
+12:10:26.585 > I (84) app_init: Project name:     13_forest_logger
+12:10:26.585 > I (89) app_init: App version:      714f614
+12:10:26.595 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:26.595 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:26.607 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:26.607 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:26.607 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:26.618 > I (113) efuse_init: Chip rev:         v0.2
+12:10:26.618 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:26.629 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:26.629 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:26.629 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:26.640 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:26.640 > I (145) spi_flash: detected chip: boya
+12:10:26.651 > I (148) spi_flash: flash io: dio
+12:10:26.651 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:26.662 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:26.671 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:26.675 > I (187) main_task: Started on CPU0
+12:10:26.685 > I (197) main_task: Calling app_main()
+12:10:26.685 > I (197) logger: check #3: 1263 mV
+12:10:36.704 > ESP-ROM:esp32s3-20210327
+12:10:36.718 > Build:Mar 27 2021
+12:10:36.719 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:36.719 > pro cpu reset by JTAG
+12:10:36.719 > SPIWP:0xee
+12:10:36.719 > mode:DIO, clock div:1
+12:10:36.719 > load:0x3fce3808,len:0x4bc
+12:10:36.727 > load:0x403c9700,len:0xbd8
+12:10:36.727 > load:0x403cc700,len:0x2a0c
+12:10:36.727 > entry 0x403c98d0
+12:10:36.774 > I (70) cpu_start: Multicore app
+12:10:36.790 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:36.791 > I (79) cpu_start: Pro cpu start user code
+12:10:36.791 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:36.802 > I (80) app_init: Application information:
+12:10:36.802 > I (84) app_init: Project name:     13_forest_logger
+12:10:36.802 > I (89) app_init: App version:      714f614
+12:10:36.813 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:36.813 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:36.824 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:36.824 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:36.824 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:36.835 > I (113) efuse_init: Chip rev:         v0.2
+12:10:36.835 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:36.846 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:36.846 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:36.846 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:36.857 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:36.857 > I (145) spi_flash: detected chip: boya
+12:10:36.868 > I (148) spi_flash: flash io: dio
+12:10:36.868 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:36.880 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:36.888 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:36.892 > I (187) main_task: Started on CPU0
+12:10:36.902 > I (197) main_task: Calling app_main()
+12:10:36.902 > I (197) logger: check #4: 3 mV
+12:10:39.983 > ESP-ROM:esp32s3-20210327
+12:10:39.997 > Build:Mar 27 2021
+12:10:39.998 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:39.998 > pro cpu reset by JTAG
+12:10:39.998 > SPIWP:0xee
+12:10:39.998 > mode:DIO, clock div:1
+12:10:39.998 > load:0x3fce3808,len:0x4bc
+12:10:40.006 > load:0x403c9700,len:0xbd8
+12:10:40.006 > load:0x403cc700,len:0x2a0c
+12:10:40.006 > entry 0x403c98d0
+12:10:40.053 > I (70) cpu_start: Multicore app
+12:10:40.070 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:40.070 > I (79) cpu_start: Pro cpu start user code
+12:10:40.070 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:40.081 > I (80) app_init: Application information:
+12:10:40.081 > I (84) app_init: Project name:     13_forest_logger
+12:10:40.081 > I (89) app_init: App version:      714f614
+12:10:40.092 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:40.092 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:40.103 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:40.103 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:40.103 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:40.114 > I (113) efuse_init: Chip rev:         v0.2
+12:10:40.114 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:40.125 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:40.125 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:40.125 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:40.136 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:40.136 > I (145) spi_flash: detected chip: boya
+12:10:40.147 > I (148) spi_flash: flash io: dio
+12:10:40.147 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:40.159 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:40.167 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:40.171 > I (187) main_task: Started on CPU0
+12:10:40.186 > I (197) main_task: Calling app_main()
+12:10:40.186 > W (197) logger: tamper! 4 routine checks so far
+12:10:40.186 > I (197) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+12:10:40.197 > I (197) sleep: Code start at 0x42000020, total 99182, data start at 0x3c020020, total 48880 Bytes
+12:10:40.203 > I (207) logger: connecting...
+12:10:44.202 > I (4217) logger: checks: 4, samples: 4 (oldest first, mV)
+12:10:44.203 > 3176
+12:10:44.203 > 3176
+12:10:44.203 > 1263
+12:10:44.203 > 3
+12:10:44.203 > I (4217) logger: data sent
+12:10:44.203 > Time since boot up: 4067945 us
+12:10:44.214 > Lock stats:
+12:10:44.214 > Name            Type            Arg    Active    Total_count    Time(us)        Time(%)
+12:10:44.214 > rtos1           CPU_FREQ_MAX    0      0         7              1062            1  %
+12:10:44.225 > rtos0           CPU_FREQ_MAX    0      1         3              36084           1  %
+12:10:44.236 >
+12:10:44.236 > Mode stats:
+12:10:44.236 > Mode      CPU_freq    Time(us)    Time(%)
+12:10:44.236 > SLEEP     40 M        3988918     97%
+12:10:44.247 > APB_MIN   40 M        0           0 %
+12:10:44.247 > APB_MAX   80 M        0           0 %
+12:10:44.247 > CPU_MAX   160M        60934       1 %
+12:10:44.247 >
+12:10:44.247 > Sleep stats:
+12:10:44.252 > light_sleep_counts:1  light_sleep_reject_counts:0
+12:10:54.261 > ESP-ROM:esp32s3-20210327
+12:10:54.275 > Build:Mar 27 2021
+12:10:54.275 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:10:54.275 > pro cpu reset by JTAG
+12:10:54.275 > SPIWP:0xee
+12:10:54.275 > mode:DIO, clock div:1
+12:10:54.275 > load:0x3fce3808,len:0x4bc
+12:10:54.284 > load:0x403c9700,len:0xbd8
+12:10:54.284 > load:0x403cc700,len:0x2a0c
+12:10:54.284 > entry 0x403c98d0
+12:10:54.331 > I (70) cpu_start: Multicore app
+12:10:54.347 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:10:54.347 > I (79) cpu_start: Pro cpu start user code
+12:10:54.347 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:10:54.358 > I (80) app_init: Application information:
+12:10:54.358 > I (84) app_init: Project name:     13_forest_logger
+12:10:54.358 > I (89) app_init: App version:      714f614
+12:10:54.369 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:10:54.369 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:10:54.381 > I (102) app_init: ESP-IDF:          6.1.0
+12:10:54.381 > I (105) efuse_init: Min chip rev:     v0.0
+12:10:54.381 > I (109) efuse_init: Max chip rev:     v0.99
+12:10:54.392 > I (113) efuse_init: Chip rev:         v0.2
+12:10:54.392 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:10:54.403 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:10:54.403 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:10:54.403 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:10:54.414 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:10:54.414 > I (145) spi_flash: detected chip: boya
+12:10:54.425 > I (148) spi_flash: flash io: dio
+12:10:54.425 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:10:54.436 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:10:54.445 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:10:54.449 > I (187) main_task: Started on CPU0
+12:10:54.459 > I (197) main_task: Calling app_main()
+12:10:54.459 > I (197) logger: check #1: 1989 mV
+12:11:04.484 > ESP-ROM:esp32s3-20210327
+12:11:04.498 > Build:Mar 27 2021
+12:11:04.498 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:11:04.498 > pro cpu reset by JTAG
+12:11:04.498 > SPIWP:0xee
+12:11:04.498 > mode:DIO, clock div:1
+12:11:04.498 > load:0x3fce3808,len:0x4bc
+12:11:04.507 > load:0x403c9700,len:0xbd8
+12:11:04.507 > load:0x403cc700,len:0x2a0c
+12:11:04.507 > entry 0x403c98d0
+12:11:04.553 > I (70) cpu_start: Multicore app
+12:11:04.570 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:11:04.570 > I (79) cpu_start: Pro cpu start user code
+12:11:04.570 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:11:04.581 > I (80) app_init: Application information:
+12:11:04.581 > I (84) app_init: Project name:     13_forest_logger
+12:11:04.581 > I (89) app_init: App version:      714f614
+12:11:04.592 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:11:04.592 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:11:04.603 > I (102) app_init: ESP-IDF:          6.1.0
+12:11:04.603 > I (105) efuse_init: Min chip rev:     v0.0
+12:11:04.603 > I (109) efuse_init: Max chip rev:     v0.99
+12:11:04.614 > I (113) efuse_init: Chip rev:         v0.2
+12:11:04.614 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:11:04.625 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:11:04.625 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:11:04.625 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:11:04.636 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:11:04.636 > I (145) spi_flash: detected chip: boya
+12:11:04.648 > I (148) spi_flash: flash io: dio
+12:11:04.648 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:11:04.659 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:11:04.667 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:11:04.672 > I (187) main_task: Started on CPU0
+12:11:04.681 > I (197) main_task: Calling app_main()
+12:11:04.682 > I (197) logger: check #2: 1989 mV
+12:11:06.368 > ESP-ROM:esp32s3-20210327
+12:11:06.382 > Build:Mar 27 2021
+12:11:06.382 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:11:06.382 > pro cpu reset by JTAG
+12:11:06.382 > SPIWP:0xee
+12:11:06.382 > mode:DIO, clock div:1
+12:11:06.382 > load:0x3fce3808,len:0x4bc
+12:11:06.393 > load:0x403c9700,len:0xbd8
+12:11:06.393 > load:0x403cc700,len:0x2a0c
+12:11:06.393 > entry 0x403c98d0
+12:11:06.438 > I (70) cpu_start: Multicore app
+12:11:06.454 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:11:06.454 > I (79) cpu_start: Pro cpu start user code
+12:11:06.454 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:11:06.465 > I (80) app_init: Application information:
+12:11:06.465 > I (84) app_init: Project name:     13_forest_logger
+12:11:06.465 > I (89) app_init: App version:      714f614
+12:11:06.476 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:11:06.476 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:11:06.487 > I (102) app_init: ESP-IDF:          6.1.0
+12:11:06.487 > I (105) efuse_init: Min chip rev:     v0.0
+12:11:06.487 > I (109) efuse_init: Max chip rev:     v0.99
+12:11:06.499 > I (113) efuse_init: Chip rev:         v0.2
+12:11:06.499 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:11:06.510 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:11:06.510 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:11:06.510 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:11:06.521 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:11:06.521 > I (145) spi_flash: detected chip: boya
+12:11:06.532 > I (148) spi_flash: flash io: dio
+12:11:06.532 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:11:06.543 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:11:06.552 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:11:06.556 > I (187) main_task: Started on CPU0
+12:11:06.570 > I (197) main_task: Calling app_main()
+12:11:06.570 > W (197) logger: tamper! 2 routine checks so far
+12:11:06.570 > I (197) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 80, APB_MIN: 40, Light sleep: ENABLED
+12:11:06.582 > I (197) sleep: Code start at 0x42000020, total 99182, data start at 0x3c020020, total 48880 Bytes
+12:11:06.587 > I (207) logger: connecting...
+12:11:10.583 > I (4217) logger: checks: 2, samples: 2 (oldest first, mV)
+12:11:10.583 > 1989
+12:11:10.583 > 1989
+12:11:10.583 > I (4217) logger: data sent
+12:11:10.583 > Time since boot up: 4067873 us
+12:11:10.594 > Lock stats:
+12:11:10.594 > Name            Type            Arg    Active    Total_count    Time(us)        Time(%)
+12:11:10.594 > rtos1           CPU_FREQ_MAX    0      0         7              1061            1  %
+12:11:10.605 > rtos0           CPU_FREQ_MAX    0      1         3              36014           1  %
+12:11:10.617 >
+12:11:10.617 > Mode stats:
+12:11:10.617 > Mode      CPU_freq    Time(us)    Time(%)
+12:11:10.617 > SLEEP     40 M        3988916     97%
+12:11:10.617 > APB_MIN   40 M        0           0 %
+12:11:10.627 > APB_MAX   80 M        0           0 %
+12:11:10.627 > CPU_MAX   160M        60155       1 %
+12:11:10.627 >
+12:11:10.627 > Sleep stats:
+12:11:10.627 > light_sleep_counts:1  light_sleep_reject_counts:0
+12:11:13.616 > W (7257) logger: tamper held, timer-only wakeup
+12:11:23.601 > ESP-ROM:esp32s3-20210327
+12:11:23.615 > Build:Mar 27 2021
+12:11:23.615 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:11:23.615 > pro cpu reset by JTAG
+12:11:23.615 > SPIWP:0xee
+12:11:23.615 > mode:DIO, clock div:1
+12:11:23.615 > load:0x3fce3808,len:0x4bc
+12:11:23.624 > load:0x403c9700,len:0xbd8
+12:11:23.624 > load:0x403cc700,len:0x2a0c
+12:11:23.624 > entry 0x403c98d0
+12:11:23.670 > I (70) cpu_start: Multicore app
+12:11:23.687 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:11:23.687 > I (79) cpu_start: Pro cpu start user code
+12:11:23.687 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:11:23.698 > I (80) app_init: Application information:
+12:11:23.698 > I (84) app_init: Project name:     13_forest_logger
+12:11:23.698 > I (89) app_init: App version:      714f614
+12:11:23.709 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:11:23.709 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:11:23.720 > I (102) app_init: ESP-IDF:          6.1.0
+12:11:23.720 > I (105) efuse_init: Min chip rev:     v0.0
+12:11:23.720 > I (109) efuse_init: Max chip rev:     v0.99
+12:11:23.731 > I (113) efuse_init: Chip rev:         v0.2
+12:11:23.731 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:11:23.742 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:11:23.742 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:11:23.742 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:11:23.754 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:11:23.754 > I (145) spi_flash: detected chip: boya
+12:11:23.765 > I (148) spi_flash: flash io: dio
+12:11:23.765 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:11:23.776 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:11:23.784 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:11:23.788 > I (187) main_task: Started on CPU0
+12:11:23.798 > I (197) main_task: Calling app_main()
+12:11:23.799 > I (197) logger: check #1: 1987 mV
+12:11:35.180 > ESP-ROM:esp32s3-20210327
+12:11:35.194 > Build:Mar 27 2021
+12:11:35.194 > rst:0x5 (DSLEEP),boot:0x2b (SPI_FAST_FLASH_BOOT)
+12:11:35.194 > pro cpu reset by JTAG
+12:11:35.194 > SPIWP:0xee
+12:11:35.194 > mode:DIO, clock div:1
+12:11:35.194 > load:0x3fce3808,len:0x4bc
+12:11:35.203 > load:0x403c9700,len:0xbd8
+12:11:35.203 > load:0x403cc700,len:0x2a0c
+12:11:35.203 > entry 0x403c98d0
+12:11:35.249 > I (70) cpu_start: Multicore app
+12:11:35.266 > I (78) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+12:11:35.266 > I (79) cpu_start: Pro cpu start user code
+12:11:35.266 > I (79) cpu_start: cpu freq: 160000000 Hz
+12:11:35.277 > I (80) app_init: Application information:
+12:11:35.277 > I (84) app_init: Project name:     13_forest_logger
+12:11:35.277 > I (89) app_init: App version:      714f614
+12:11:35.288 > I (92) app_init: Compile time:     Dec 23 2026 10:07:06
+12:11:35.288 > I (97) app_init: ELF file SHA256:  7da1f6ec8...
+12:11:35.299 > I (102) app_init: ESP-IDF:          6.1.0
+12:11:35.299 > I (105) efuse_init: Min chip rev:     v0.0
+12:11:35.299 > I (109) efuse_init: Max chip rev:     v0.99
+12:11:35.310 > I (113) efuse_init: Chip rev:         v0.2
+12:11:35.310 > I (117) heap_init: Initializing. RAM available for dynamic allocation:
+12:11:35.322 > I (123) heap_init: At 3FC965E0 len 00053130 (332 KiB): RAM
+12:11:35.322 > I (128) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+12:11:35.322 > I (134) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+12:11:35.333 > I (139) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM
+12:11:35.333 > I (145) spi_flash: detected chip: boya
+12:11:35.344 > I (148) spi_flash: flash io: dio
+12:11:35.344 > W (150) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+12:11:35.355 > I (163) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:11:35.364 > I (169) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:11:35.368 > I (187) main_task: Started on CPU0
+12:11:35.378 > I (197) main_task: Calling app_main()
+12:11:35.378 > I (197) logger: check #2: 1987 mV
